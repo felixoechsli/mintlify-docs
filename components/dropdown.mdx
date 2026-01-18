@@ -1,0 +1,404 @@
+---
+title: 'Dropdown'
+description: 'A dropdown menu component that displays a list of options when activated'
+icon: 'chevron-down'
+---
+
+<!-- figma-frame: QacQEAuxJlzoF7Zl2og5DV/2028-36479 -->
+
+## Overview
+
+The Dropdown component is an interactive element that allows users to select one option from a collapsible list of choices. It consists of a trigger button that, when activated, reveals a menu of selectable options.
+
+## When to Use
+
+Use the Dropdown component when:
+
+- Users need to select a single option from a list of 3-15 choices
+- Screen space is limited and you need to conserve vertical space
+- The options are not immediately critical to the user's workflow
+- You want to maintain a clean, organized interface
+
+**Don't use when:**
+
+- There are only 2 options (use radio buttons or a toggle instead)
+- There are more than 15 options (consider using a searchable combobox or autocomplete)
+- The options need to be immediately visible (use radio buttons or a checkbox group)
+- Multiple selections are required (use a multi-select dropdown or checkbox group)
+
+## Variants
+
+### Size Variants
+
+The Dropdown component comes in three sizes to accommodate different use cases:
+
+#### Small
+- **Height**: 32px
+- **Padding**: 8px 12px
+- **Font Size**: 14px
+- **Use case**: Compact forms, toolbars, and space-constrained layouts
+
+#### Medium (Default)
+- **Height**: 40px
+- **Padding**: 10px 16px
+- **Font Size**: 16px
+- **Use case**: Standard forms and most general-purpose applications
+
+#### Large
+- **Height**: 48px
+- **Padding**: 12px 20px
+- **Font Size**: 18px
+- **Use case**: Touch interfaces, accessibility-focused designs, and prominent form fields
+
+### Style Variants
+
+#### Default
+Standard dropdown with border and background
+
+#### Outlined
+Dropdown with border only, no background fill
+
+#### Filled
+Dropdown with subtle background color and no border
+
+## States
+
+### Default State
+The dropdown's initial, resting state. The trigger button displays the currently selected value or placeholder text.
+
+**Specifications:**
+- Background: `--color-surface`
+- Border: `1px solid --color-border`
+- Border Radius: `6px`
+- Text Color: `--color-text-primary`
+- Icon Color: `--color-text-secondary`
+
+### Hover State
+Applied when the user's cursor is over the trigger button.
+
+**Specifications:**
+- Background: `--color-surface-hover`
+- Border: `1px solid --color-border-hover`
+- Cursor: `pointer`
+
+### Focus State
+Applied when the dropdown receives keyboard focus.
+
+**Specifications:**
+- Border: `2px solid --color-primary`
+- Box Shadow: `0 0 0 3px rgba(primary, 0.1)`
+- Outline: `none`
+
+### Active/Open State
+Applied when the dropdown menu is expanded.
+
+**Specifications:**
+- Border: `1px solid --color-primary`
+- Icon: Rotated 180deg (chevron pointing up)
+- Menu Visible: `true`
+
+### Disabled State
+Applied when the dropdown is not interactive.
+
+**Specifications:**
+- Background: `--color-surface-disabled`
+- Border: `1px solid --color-border-disabled`
+- Text Color: `--color-text-disabled`
+- Cursor: `not-allowed`
+- Opacity: `0.6`
+
+### Error State
+Applied when the dropdown contains invalid or required but empty data.
+
+**Specifications:**
+- Border: `2px solid --color-error`
+- Text Color: `--color-error`
+- Helper Text: Display error message below
+
+## Dropdown Menu Specifications
+
+### Menu Container
+- **Background**: `--color-surface-elevated`
+- **Border**: `1px solid --color-border`
+- **Border Radius**: `8px`
+- **Box Shadow**: `0 4px 12px rgba(0, 0, 0, 0.15)`
+- **Max Height**: `300px` (scrollable if content exceeds)
+- **Min Width**: Match trigger button width
+- **Margin Top**: `4px` (from trigger)
+
+### Menu Items
+
+#### Default Item
+- **Height**: `40px`
+- **Padding**: `10px 16px`
+- **Font Size**: `16px`
+- **Text Color**: `--color-text-primary`
+
+#### Hover Item
+- **Background**: `--color-surface-hover`
+- **Cursor**: `pointer`
+
+#### Selected Item
+- **Background**: `--color-primary-subtle`
+- **Text Color**: `--color-primary`
+- **Checkmark Icon**: Displayed on right side
+
+#### Disabled Item
+- **Text Color**: `--color-text-disabled`
+- **Cursor**: `not-allowed`
+- **Opacity**: `0.5`
+
+## Design Tokens
+
+```json
+{
+  "dropdown": {
+    "trigger": {
+      "borderRadius": "6px",
+      "borderWidth": "1px",
+      "gap": "8px",
+      "iconSize": "20px"
+    },
+    "sizes": {
+      "small": {
+        "height": "32px",
+        "padding": "8px 12px",
+        "fontSize": "14px"
+      },
+      "medium": {
+        "height": "40px",
+        "padding": "10px 16px",
+        "fontSize": "16px"
+      },
+      "large": {
+        "height": "48px",
+        "padding": "12px 20px",
+        "fontSize": "18px"
+      }
+    },
+    "menu": {
+      "borderRadius": "8px",
+      "marginTop": "4px",
+      "maxHeight": "300px",
+      "boxShadow": "0 4px 12px rgba(0, 0, 0, 0.15)"
+    },
+    "menuItem": {
+      "height": "40px",
+      "padding": "10px 16px",
+      "fontSize": "16px"
+    }
+  }
+}
+```
+
+## Accessibility Requirements
+
+### Keyboard Navigation
+
+The Dropdown component must be fully keyboard accessible:
+
+- **Tab**: Move focus to/from the dropdown
+- **Space/Enter**: Open the dropdown menu
+- **Arrow Down**: Navigate to next option (opens menu if closed)
+- **Arrow Up**: Navigate to previous option (opens menu if closed)
+- **Home**: Jump to first option
+- **End**: Jump to last option
+- **Escape**: Close the dropdown menu
+- **Type-ahead**: Typing letters jumps to matching options
+
+### ARIA Attributes
+
+The component must implement the following ARIA attributes:
+
+```html
+<!-- Trigger Button -->
+<button
+  role="combobox"
+  aria-expanded="false"
+  aria-haspopup="listbox"
+  aria-controls="dropdown-menu-id"
+  aria-labelledby="dropdown-label-id"
+>
+  Select option
+</button>
+
+<!-- Dropdown Menu -->
+<ul
+  id="dropdown-menu-id"
+  role="listbox"
+  aria-labelledby="dropdown-label-id"
+>
+  <li role="option" aria-selected="false">Option 1</li>
+  <li role="option" aria-selected="true">Option 2</li>
+  <li role="option" aria-disabled="true">Option 3</li>
+</ul>
+```
+
+### Screen Reader Support
+
+- The dropdown must announce its label, current value, and state (collapsed/expanded)
+- Selected options must be announced with "selected" or "checked"
+- Disabled options must be announced as "dimmed" or "unavailable"
+- When navigating options, announce: "[Option name], [X] of [Y]"
+
+### Focus Management
+
+- Focus must be visible and meet WCAG 2.1 contrast requirements (3:1 minimum)
+- When the menu opens, focus remains on the trigger
+- When the menu closes, focus returns to the trigger
+- Focus must be trapped within the menu when open
+
+### Color Contrast
+
+All text and interactive elements must meet WCAG 2.1 AA standards:
+
+- Normal text: 4.5:1 contrast ratio minimum
+- Large text (18px+): 3:1 contrast ratio minimum
+- Interactive elements: 3:1 contrast ratio minimum
+
+## Usage Examples
+
+### Basic Dropdown
+
+```jsx
+<Dropdown
+  label="Select a country"
+  placeholder="Choose a country"
+  options={[
+    { value: 'us', label: 'United States' },
+    { value: 'uk', label: 'United Kingdom' },
+    { value: 'ca', label: 'Canada' },
+    { value: 'au', label: 'Australia' }
+  ]}
+  onChange={(value) => console.log(value)}
+/>
+```
+
+### Dropdown with Default Value
+
+```jsx
+<Dropdown
+  label="Language"
+  defaultValue="en"
+  options={[
+    { value: 'en', label: 'English' },
+    { value: 'es', label: 'Spanish' },
+    { value: 'fr', label: 'French' },
+    { value: 'de', label: 'German' }
+  ]}
+/>
+```
+
+### Small Dropdown in Toolbar
+
+```jsx
+<Dropdown
+  size="small"
+  placeholder="Filter by status"
+  options={[
+    { value: 'all', label: 'All items' },
+    { value: 'active', label: 'Active' },
+    { value: 'completed', label: 'Completed' },
+    { value: 'archived', label: 'Archived' }
+  ]}
+/>
+```
+
+### Dropdown with Disabled Options
+
+```jsx
+<Dropdown
+  label="Select a plan"
+  options={[
+    { value: 'free', label: 'Free Plan' },
+    { value: 'pro', label: 'Pro Plan' },
+    { value: 'enterprise', label: 'Enterprise Plan', disabled: true }
+  ]}
+  helperText="Enterprise plan requires approval"
+/>
+```
+
+### Dropdown with Error State
+
+```jsx
+<Dropdown
+  label="Required field"
+  placeholder="Select an option"
+  options={[
+    { value: 'option1', label: 'Option 1' },
+    { value: 'option2', label: 'Option 2' }
+  ]}
+  error={true}
+  helperText="This field is required"
+  required
+/>
+```
+
+### Grouped Options
+
+```jsx
+<Dropdown
+  label="Select a fruit"
+  options={[
+    {
+      group: 'Citrus',
+      items: [
+        { value: 'orange', label: 'Orange' },
+        { value: 'lemon', label: 'Lemon' }
+      ]
+    },
+    {
+      group: 'Berries',
+      items: [
+        { value: 'strawberry', label: 'Strawberry' },
+        { value: 'blueberry', label: 'Blueberry' }
+      ]
+    }
+  ]}
+/>
+```
+
+## Best Practices
+
+### Do's
+- ✅ Keep option labels concise and scannable (1-3 words when possible)
+- ✅ Sort options in a logical order (alphabetical, frequency of use, or categorical)
+- ✅ Use placeholder text that clearly describes what to select
+- ✅ Provide helpful error messages when validation fails
+- ✅ Use consistent dropdown sizes throughout your application
+- ✅ Ensure the dropdown menu is positioned to stay within the viewport
+
+### Don'ts
+- ❌ Don't use dropdowns for binary choices (use toggle or radio buttons)
+- ❌ Don't nest dropdowns within dropdown menus
+- ❌ Don't use extremely long option labels that truncate
+- ❌ Don't make the dropdown menu too tall (max 6-8 visible items)
+- ❌ Don't use dropdowns for navigation (use navigation menus instead)
+- ❌ Don't disable options without providing context why
+
+## Related Components
+
+- **Multi-select Dropdown**: For selecting multiple options
+- **Combobox**: For searchable dropdowns with many options
+- **Autocomplete**: For type-ahead searching
+- **Select Menu**: For native browser select elements
+- **Radio Group**: For 2-5 always-visible options
+
+## Technical Notes
+
+### Implementation Considerations
+
+- Implement virtual scrolling for lists with 50+ items to improve performance
+- Use debouncing for search/filter functionality
+- Handle menu positioning to prevent overflow outside the viewport
+- Consider using a portal/overlay for the dropdown menu to avoid z-index issues
+- Implement proper touch support with minimum 44px touch targets
+- Handle edge cases: empty states, loading states, and error states
+
+### Browser Support
+
+The Dropdown component should support:
+- Modern browsers (Chrome, Firefox, Safari, Edge)
+- Mobile browsers (iOS Safari, Chrome Mobile)
+- Keyboard-only navigation
+- Screen readers (NVDA, JAWS, VoiceOver)
