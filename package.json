@@ -1,0 +1,13 @@
+{
+  "name": "mintlify-docs-figma-tools",
+  "version": "1.0.0",
+  "description": "Tools for extracting Figma components",
+  "type": "module",
+  "scripts": {
+    "list-components": "node scripts/list-figma-components.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dotenv": "^16.3.1"
+  }
+}
